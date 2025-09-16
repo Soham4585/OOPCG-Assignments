@@ -1,0 +1,90 @@
+// Assignment No. 5 : Implement Multiple Inheritance using interface in Java to demonstrate polymorphism
+
+class Employee
+{
+	int eid, salary;
+	String ename;
+	Employee()
+	{
+		System.out.println("You are in Default Constructor of Employee");
+		eid=101;
+		ename="Ajay";
+	}
+	Employee(int x, String n)
+	{
+		System.out.println("You are in Parmetric Constructor of Employee");
+		eid=x;
+		ename=n;
+
+	}
+}
+
+
+
+class WegEmployee extends Employee implements  Calculatesal, Commission
+{
+	String dipt,comp;
+	int hr, hrrate,com;
+	WegEmployee()
+	{
+		System.out.println("You are in Default Constructor of WegEmployee");
+		hr=8;
+		hrrate=200;
+		dipt="Development";
+		comp="Infosys";
+	}
+	WegEmployee(int x, String n, int h, int r, String a, String b)
+	{
+		super(x, n);
+		System.out.println("You are in Parametric Constructor of WegEmployee");
+
+		hr=h;
+		hrrate=r;
+		dipt=a;
+		comp=b;
+	}
+
+	public void calSalary()
+	{
+			salary=(hr*hrrate)+com;
+	}
+	public void calCommision()
+	{
+			com=hr*5;
+	}
+	public void display2()
+	{
+
+		System.out.println("You are in Display Function ");
+		System.out.println("Employee Id==>"+eid);
+		System.out.println("Employee Salary==>"+salary);
+		System.out.println("Employee Name==>"+ename);
+		System.out.println("Employee Compaany==>"+comp);
+		System.out.println("Employee Departmen==>"+dipt);
+	}
+	public static void main(String[] args)
+	{
+		System.out.println("Hello World!");
+		WegEmployee e= new WegEmployee();
+		e.calCommision();
+		e.calSalary();
+		e.display2();
+		WegEmployee e1= new WegEmployee(211, "Vijay", 10, 300, "Testing", "IBM");
+		e1.calCommision();
+		e1.calSalary();
+		e1.display2();
+	}
+}
+
+
+
+interface Commission
+{
+	public void calCommision();
+}
+
+
+interface Calculatesal
+{
+	public void calSalary();
+}

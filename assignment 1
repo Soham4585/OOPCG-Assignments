@@ -1,0 +1,75 @@
+/*Implement a robust Java calculator program that captures user input dynamically,
+processes mathematical operations using conditional logic and looping constructs, and
+ensures efficient error handling.*/
+
+import java.util.Scanner;
+
+class Main {
+    public static void main(String[] args) {
+        int userInput; // Variable to control the loop (1 = continue, 0 = quit)
+        Scanner sc = new Scanner(System.in); // Scanner object for user input
+
+        do {
+            System.out.println("\nTO CONTINUE PRESS 1\nDO YOU WANT TO QUIT--PRESS 0");
+            while (!sc.hasNextInt()) { // Input validation
+                System.out.println("Invalid input. Please enter 1 or 0.");
+                sc.next(); // Clear wrong input
+            }
+            userInput = sc.nextInt();
+
+            if (userInput == 1) {
+                System.out.println("\nFOR ADDITION PRESS 1");
+                System.out.println("FOR SUBTRACTION PRESS 2");
+                System.out.println("FOR MULTIPLICATION PRESS 3");
+                System.out.println("FOR DIVISION PRESS 4");
+
+                while (!sc.hasNextInt()) {
+                    System.out.println("Invalid choice. Please enter 1, 2, 3, or 4.");
+                    sc.next();
+                }
+                int operationChoice = sc.nextInt();
+
+                System.out.println("ENTER THE FIRST NUMBER:");
+                while (!sc.hasNextDouble()) {
+                    System.out.println("Invalid number. Try again:");
+                    sc.next();
+                }
+                double num1 = sc.nextDouble();
+
+                System.out.println("ENTER THE SECOND NUMBER:");
+                while (!sc.hasNextDouble()) {
+                    System.out.println("Invalid number. Try again:");
+                    sc.next();
+                }
+                double num2 = sc.nextDouble();
+
+                switch (operationChoice) {
+                    case 1:
+                        System.out.println("Addition: " + (num1 + num2));
+                        break;
+                    case 2:
+                        System.out.println("Subtraction: " + (num1 - num2));
+                        break;
+                    case 3:
+                        System.out.println("Multiplication: " + (num1 * num2));
+                        break;
+                    case 4:
+                        if (num2 != 0) {
+                            System.out.println("Division: " + (num1 / num2));
+                        } else {
+                            System.out.println("Error: Division by zero is not allowed.");
+                        }
+                        break;
+                    default:
+                        System.out.println("Invalid operation choice.");
+                }
+            } else if (userInput != 0) {
+                System.out.println("Invalid input. Please enter 1 to continue or 0 to quit.");
+            }
+
+        } while (userInput != 0);
+
+        sc.close();
+        System.out.println("Calculator exited. Goodbye!");
+    }
+}

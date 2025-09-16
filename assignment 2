@@ -1,0 +1,132 @@
+/*Develop a Java program for an E-commerce order processing where some products are initialized through multiple constructors, overloaded 
+constructors, where users can input some product details manually, the system computes total order cost dynamically, applies discount policies
+ based on conditions, and presents a detailed invoice summarizing the purchase.*/
+
+import java.util.*;
+
+// Product class with overloaded constructors
+class Product {
+    private String name;
+    private double price;
+    private int quantity;
+
+    // Default constructor
+    public Product() {
+        this.name = "Unknown";
+        this.price = 0.0;
+        this.quantity = 0;
+    }
+
+    // Constructor with name and price
+    public Product(String name, double price) {
+        this.name = name;
+        this.price = price;
+        this.quantity = 1;
+    }
+
+    // Constructor with all details
+    public Product(String name, double price, int quantity) {
+        this.name = name;
+        this.price = price;
+        this.quantity = quantity;
+    }
+
+    // Getters and setters
+    public String getName() { return name; }
+    public double getPrice() { return price; }
+    public int getQuantity() { return quantity; }
+
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+    }
+
+    // Calculate subtotal for this product
+    public double getSubtotal() {
+        return price * quantity;
+    }
+}
+
+// Order class
+class Order {
+    private List<Product> products = new ArrayList<>();
+
+    public void addProduct(Product p) {
+        products.add(p);
+    }
+
+    // Calculate total before discount
+    public double calculateTotal() {
+        double total = 0;
+        for (Product p : products) {
+            total += p.getSubtotal();
+        }
+        return total;
+    }
+
+    // Apply discount based on total amount
+    public double applyDiscount(double total) {
+        if (total >= 5000) {
+            return total * 0.85; // 15% discount
+        } else if (total >= 2000) {
+            return total * 0.90; // 10% discount
+        } else if (total >= 1000) {
+            return total * 0.95; // 5% discount
+        }
+        return total; // no discount
+    }
+
+    // Print invoice
+    public void printInvoice() {
+        System.out.println("\n======= INVOICE =======");
+        System.out.printf("%-15s %-10s %-10s %-10s\n", "Product", "Price", "Qty", "Subtotal");
+        for (Product p : products) {
+            System.out.printf("%-15s %-10.2f %-10d %-10.2f\n",
+                    p.getName(), p.getPrice(), p.getQuantity(), p.getSubtotal());
+        }
+        double total = calculateTotal();
+        double discounted = applyDiscount(total);
+        System.out.println("-------------------------------");
+        System.out.printf("Total before discount: %.2f\n", total);
+        if (discounted < total) {
+            System.out.printf("Discount applied: %.2f\n", total - discounted);
+        }
+        System.out.printf("Final amount: %.2f\n", discounted);
+        System.out.println("===============================");
+    }
+}
+
+// Main class
+public class ECommerceOrderProcessing {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        Order order = new Order();
+
+        // Predefined products using overloaded constructors
+        Product predefined1 = new Product("Laptop", 55000, 1);
+        Product predefined2 = new Product("Mouse", 500); // quantity default = 1
+        order.addProduct(predefined1);
+        order.addProduct(predefined2);
+
+        // Let user add products manually
+        System.out.print("How many products do you want to add? ");
+        int count = sc.nextInt();
+        sc.nextLine(); // consume newline
+
+        for (int i = 0; i < count; i++) {
+            System.out.println("\nEnter details for product " + (i + 1));
+            System.out.print("Name: ");
+            String name = sc.nextLine();
+            System.out.print("Price: ");
+            double price = sc.nextDouble();
+            System.out.print("Quantity: ");
+            int qty = sc.nextInt();
+            sc.nextLine(); // consume newline
+            Product p = new Product(name, price, qty);
+            order.addProduct(p);
+        }
+
+        // Print the invoice
+        order.printInvoice();
+        sc.close();
+    }
+}
